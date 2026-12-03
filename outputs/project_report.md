@@ -24,9 +24,21 @@ The results below were generated from the downloaded or locally supplied UCI dat
 - Retained legitimate high-demand readings rather than deleting peaks automatically.
 
 ## 5. Exploratory Data Analysis
-Charts are saved in `outputs/figures/`. They show the time series, demand distribution, hourly and weekday patterns, monthly averages and a day-hour heatmap.
-- Highest average hour of day in this dataset: **20:00**.
-- Month with highest average demand: **12**.
+
+The project contains nine visualizations saved in `outputs/figures/`.
+The visualizations help understand electricity consumption patterns.
+
+1. **Hourly Electricity Consumption:** Shows how electricity demand changes over time.
+2. **Demand Distribution:** Shows the distribution of household electricity usage.
+3. **Hourly Pattern:** Identifies the hours with higher and lower average electricity demand.
+4. **Weekday Pattern:** Compares electricity consumption across different weekdays.
+5. **Monthly Average Consumption:** Shows changes in average electricity usage across months.
+6. **Day-Hour Heatmap:** Displays electricity consumption patterns for different days and hours.
+
+These visualizations help identify consumption trends, repeated patterns and high-demand periods.
+
+- Highest average hour of day: **20:00**.
+- Month with highest average demand: **December (Month 12)**.
 
 ## 6. Feature Engineering
 Calendar features: hour, day, weekday, month, year, week number and weekend flag.
@@ -70,3 +82,50 @@ Use recent multi-household smart-meter data, add weather information, compare wi
 
 ## 13. Dataset Reference
 Hebrail, G. & Berard, A. (2006). *Individual Household Electric Power Consumption* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C58K54
+
+## 14. Trained Machine Learning Model
+
+The Random Forest Regressor was selected as the best-performing model based on its lowest test RMSE.
+
+The trained model is saved in:
+
+`models/best_energy_model.joblib`
+
+The model metadata is saved in:
+
+`models/model_metadata.json`
+
+The metadata contains information about the trained model and its configuration.
+
+## 15. Feature Definitions
+
+The model uses the following features:
+
+- Hour, day, weekday and month.
+- Year and week number.
+- Weekend indicator.
+- Previous hour electricity consumption.
+- Previous 24-hour consumption.
+- Previous 168-hour consumption.
+- 24-hour rolling mean.
+- 168-hour rolling mean.
+- 24-hour rolling standard deviation.
+
+These features help the model learn historical electricity consumption patterns.
+
+## 16. Model Usage
+
+The trained model can be loaded using Python's Joblib library.
+
+The input data must contain the same features used during training and in the correct order.
+
+The prediction represents the expected electricity consumption for the next hour.
+
+## 17. Reproducibility
+
+To reproduce the project:
+
+1. Clone the GitHub repository.
+2. Install the required packages using `pip install -r requirements.txt`.
+3. Run `python run_project.py` to download the dataset and train the models.
+4. Run `python -m streamlit run dashboard.py` to open the dashboard.
